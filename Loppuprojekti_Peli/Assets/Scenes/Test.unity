@@ -376,10 +376,6 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -4683669308469848369, guid: ecb836b2b79d89449829f3573568e452, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -4683669308469848369, guid: ecb836b2b79d89449829f3573568e452, type: 3}
       propertyPath: m_SmallMeshCulling
       value: 1
       objectReference: {fileID: 0}
