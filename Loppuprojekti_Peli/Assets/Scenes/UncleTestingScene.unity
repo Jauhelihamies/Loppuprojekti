@@ -5087,6 +5087,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2608144288452525030, guid: 4ff77a34baffdcf468ad836ca9227e5b, type: 3}
+      propertyPath: minForce
+      value: 45
+      objectReference: {fileID: 0}
     - target: {fileID: 3992687609756728958, guid: 4ff77a34baffdcf468ad836ca9227e5b, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
