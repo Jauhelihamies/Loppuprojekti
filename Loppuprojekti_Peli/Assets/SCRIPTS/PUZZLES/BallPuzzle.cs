@@ -80,14 +80,13 @@ public class BallMachine : MonoBehaviour
         if (currentBallIndex >= ballPrefabs.Count)
         {
             isFinished = true;
-            Debug.Log("BallMachine: Kaikki listan pallot on nyt laukaistu kerran. Kone sammutettu.");
             onBallPuzzleSolved.Invoke();
         }
 
         // Varmistetaan vielä, ettei listan kyseinen alkio ole tyhjä (null)
         if (selectedPrefab == null)
         {
-            Debug.LogError("Valittu Prefab listassa oli null! Tarkista Ball Prefabs lista.");
+
             isOperating = false;
             yield break;
         }
