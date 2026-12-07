@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 7362101195815669320}
   - component: {fileID: 9153549986260835079}
   - component: {fileID: 7913664091469090404}
-  m_Layer: 6
+  - component: {fileID: 3756472811910278337}
+  m_Layer: 3
   m_Name: Tip 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -112,6 +113,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.02, y: 0.02, z: 0.004}
   m_Center: {x: 0.0000596256, y: -0.000056720346, z: 0.00012130673}
+--- !u!114 &3756472811910278337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4455479911602037865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45edbfe197794b94d8bc4eab2794c922, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  itemName: Aktivoitava kohde
+  interactSound: {fileID: 0}
+  destroyOnInteract: 1
+  itemData: {fileID: 11400000, guid: 142a9b0c30642cd48a7afbd514b95e94, type: 2}
+  onInteractAction:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4939910626929056429
 GameObject:
   m_ObjectHideFlags: 0
@@ -122,10 +142,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6350130772371463861}
   - component: {fileID: 3491454053902273447}
-  - component: {fileID: 3581531307261353040}
   - component: {fileID: 4029713589778924622}
   - component: {fileID: 6716276358228269522}
-  m_Layer: 3
+  m_Layer: 6
   m_Name: TIP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -156,37 +175,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4939910626929056429}
   m_Mesh: {fileID: -462981019419857548, guid: 0122b50d45ebd7c46873e45349f18859, type: 3}
---- !u!114 &3581531307261353040
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4939910626929056429}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45edbfe197794b94d8bc4eab2794c922, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
-  itemName: Aktivoitava kohde
-  interactSound: {fileID: 0}
-  destroyOnInteract: 1
-  itemData: {fileID: 11400000, guid: 142a9b0c30642cd48a7afbd514b95e94, type: 2}
-  onInteractAction:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ShowInfo, Assembly-CSharp
-        m_MethodName: DisplayInformation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!54 &4029713589778924622
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -229,7 +217,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3

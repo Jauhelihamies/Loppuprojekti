@@ -9,14 +9,17 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/Scenes/MillaScene.unity
-    guid: 1a2f9fe354346994b9e852ca66cb0b3b
+    path: Assets/Scenes/MainMenu.unity
+    guid: bc7b058b8908d194ab179cb6915ce1f2
+  - enabled: 1
+    path: Assets/Scenes/GAME.unity
+    guid: 2616c33666d4a9040a860c9760919cd9
   - enabled: 1
     path: Assets/Scenes/WinScreen.unity
     guid: d51b320821338974982fc245f8a38299
   - enabled: 1
-    path: Assets/Scenes/MainMenu.unity
-    guid: bc7b058b8908d194ab179cb6915ce1f2
+    path: Assets/Scenes/MillaScene.unity
+    guid: 1a2f9fe354346994b9e852ca66cb0b3b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
