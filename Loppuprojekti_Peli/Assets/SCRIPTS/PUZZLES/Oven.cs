@@ -1,0 +1,110 @@
+using System.Collections;
+using UnityEngine;
+
+public class OvenController : MonoBehaviour
+{
+    [Header("Luukun asetukset")]
+    public Transform doorTransform;
+    public Vector3 openRotationAngle = new Vector3(90f, 0f, 0f);
+    public float smoothSpeed = 5f;
+
+    [Header("Trigger ja viive")]
+    public Collider triggerCollider;
+    [Tooltip("Viive sekunteina ennen kuin ovi sulkeutuu j‰‰n menty‰ sis‰‰n")]
+    public float closeDelay = 0.5f;
+
+    [Header("J‰‰n sulaminen")]
+    [Tooltip("Kuinka monta sekuntia j‰‰ kutistuu ennen muuttumista")]
+    public float meltDuration = 3f;
+    [Tooltip("Prefab, joksi j‰‰ muuttuu (esim. vesil‰t‰kkˆ tai hˆyryefekti)")]
+    public GameObject meltedPrefab;
+
+    private Quaternion closedRotation;
+    private Quaternion openRotation;
+    private Coroutine moveCoroutine;
+    private Coroutine delayCoroutine;
+    private bool isOpen = false;
+
+    void Start()
+    {
+        if (doorTransform == null)
+        {
+            doorTransform = transform;
+        }
+
+        closedRotation = doorTransform.localRotation;
+        openRotation = closedRotation * Quaternion.Euler(openRotationAngle);
+
+        if (triggerCollider != null)
+        {
+            triggerCollider.isTrigger = true;
+            OvenTrigger triggerScript = triggerCollider.gameObject.GetComponent<OvenTrigger>();
+            if (triggerScript == null)
+            {
+                triggerScript = triggerCollider.gameObject.AddComponent<OvenTrigger>();
+            }
+            triggerScript.ovenController = this;
+        }
+    }
+
+    // Flip-flop: joka toinen kutsu avaa, joka toinen sulkee
+    public void OpenOven()
+    {
+        if (isOpen)
+        {
+            CloseOven();
+        }
+        else
+        {
+            isOpen = true;
+            MoveDoor(openRotation);
+        }
+    }
+
+    public void CloseOven()
+    {
+        if (!isOpen) return;
+        isOpen = false;
+        MoveDoor(closedRotation);
+    }
+
+    // K‰ynnist‰‰ sulkemisen viiveell‰
+    public void TriggerCloseWithDelay()
+    {
+        if (delayCoroutine != null)
+        {
+            StopCoroutine(delayCoroutine);
+        }
+        delayCoroutine = StartCoroutine(CloseAfterDelayRoutine());
+    }
+
+    private IEnumerator CloseAfterDelayRoutine()
+    {
+        yield return new WaitForSeconds(closeDelay);
+        CloseOven();
+    }
+
+    private void MoveDoor(Quaternion targetRotation)
+    {
+        if (moveCoroutine != null)
+        {
+            StopCoroutine(moveCoroutine);
+        }
+        moveCoroutine = StartCoroutine(AnimateDoor(targetRotation));
+    }
+
+    private IEnumerator AnimateDoor(Quaternion targetRotation)
+    {
+        while (Quaternion.Angle(doorTransform.localRotation, targetRotation) > 0.1f)
+        {
+            doorTransform.localRotation = Quaternion.Slerp(
+                doorTransform.localRotation,
+                targetRotation,
+                Time.deltaTime * smoothSpeed
+            );
+            yield return null;
+        }
+
+        doorTransform.localRotation = targetRotation;
+    }
+}
