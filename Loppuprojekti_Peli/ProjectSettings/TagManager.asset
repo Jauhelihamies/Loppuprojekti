@@ -7,6 +7,7 @@ TagManager:
   - SCORE
   - Battery
   - ICE
+  - FAKE_ICE
   layers:
   - Default
   - TransparentFX

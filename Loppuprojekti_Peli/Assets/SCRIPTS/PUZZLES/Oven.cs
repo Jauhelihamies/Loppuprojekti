@@ -74,10 +74,9 @@ public class OvenController : MonoBehaviour
 
     public void TriggerCloseWithDelay()
     {
-        if (delayCoroutine != null)
-        {
-            StopCoroutine(delayCoroutine);
-        }
+        // Jos ovi on jo kiinni tai sulkemisajastin on jo käynnissä, ei aloiteta alusta
+        if (!isOpen || delayCoroutine != null) return;
+
         delayCoroutine = StartCoroutine(CloseAfterDelayRoutine());
     }
 
@@ -85,6 +84,7 @@ public class OvenController : MonoBehaviour
     {
         yield return new WaitForSeconds(closeDelay);
         CloseOven();
+        delayCoroutine = null; // Nollataan ajastin seuraavaa kertaa varten
     }
 
     private void MoveDoor(Quaternion targetRotation)
