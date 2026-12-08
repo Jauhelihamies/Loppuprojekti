@@ -25,6 +25,9 @@ public class OvenController : MonoBehaviour
     private Coroutine delayCoroutine;
     private bool isOpen = false;
 
+    // UUSI: Pit‰‰ kirjaa siit‰, onko ovea avattu koskaan
+    public bool HasBeenOpenedOnce { get; private set; } = false;
+
     void Start()
     {
         if (doorTransform == null)
@@ -57,6 +60,7 @@ public class OvenController : MonoBehaviour
         else
         {
             isOpen = true;
+            HasBeenOpenedOnce = true; // Merkit‰‰n ovi avatuksi!
             MoveDoor(openRotation);
         }
     }
@@ -68,7 +72,6 @@ public class OvenController : MonoBehaviour
         MoveDoor(closedRotation);
     }
 
-    // K‰ynnist‰‰ sulkemisen viiveell‰
     public void TriggerCloseWithDelay()
     {
         if (delayCoroutine != null)
