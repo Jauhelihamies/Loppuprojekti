@@ -9,9 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 243af7b3c699cb244b3b5e2042a18cac, type: 3}
+  m_Script: {fileID: 11500000, guid: bf8beaf12327e1042af2b39addb51aba, type: 3}
   m_Name: Battery
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryItemData
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPrefabItemData
   itemName: Battery
-  itemIcon: {fileID: 21300000, guid: 218d25729187d884a9ab417bf5e737cf, type: 3}
+  itemIcon: {fileID: 21300000, guid: 274f9bcb54133c74bb0d055c8bcef926, type: 3}
   useSound: {fileID: 0}
+  prefabToSpawn: {fileID: 7002359936782171739, guid: 002534875fadeed48a22d650cc0fae3b, type: 3}
+  spawnOffset: {x: 0, y: 0.5, z: 1}
