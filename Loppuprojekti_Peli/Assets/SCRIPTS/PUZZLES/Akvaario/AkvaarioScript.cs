@@ -3,6 +3,9 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 
+using TMPro;
+using Unity.VisualScripting;
+
 public class AkvaarioScript : IPuzzle
 {
     private int winPaino = 20;
@@ -11,6 +14,8 @@ public class AkvaarioScript : IPuzzle
 
     public UnityAction SolvedAction;
     public UnityAction UnsolvedAction;
+
+    [SerializeField] TMP_Text countText; 
 
 
     /// <summary>
@@ -45,6 +50,7 @@ public class AkvaarioScript : IPuzzle
             else 
             { UnsolvedAction.Invoke(); }
         }
+        countText.text = $"{nytPaino}";
     }
 
     /// <summary>
@@ -77,6 +83,7 @@ public class AkvaarioScript : IPuzzle
         {
             nytPaino += kalat[i].Paino;
         }
+        countText.text = $"{nytPaino}";
     }
 
     /// <summary>
