@@ -1663,11 +1663,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8212833334767174540, guid: 81d49af152d48b342b078b4a384740ce, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.4660125
+      value: 33.559
       objectReference: {fileID: 0}
     - target: {fileID: 8212833334767174540, guid: 81d49af152d48b342b078b4a384740ce, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 11.230003
+      value: 112.88
       objectReference: {fileID: 0}
     - target: {fileID: 8212833334767174540, guid: 81d49af152d48b342b078b4a384740ce, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2905,10 +2905,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IceGridSpawner
   realIcePrefab: {fileID: 5022231721128841041, guid: fd0a87368a643eb429ba6aa397d1dd3f, type: 3}
   fakeIcePrefab: {fileID: 2925020589040655567, guid: 3a9c31b11f47d5e4c9c01939cac09edf, type: 3}
-  columns: 10
+  columns: 15
   rows: 10
-  depth: 10
-  spacing: {x: 1.2, y: 1.2, z: 1.2}
+  depth: 12
+  spacing: {x: 1.5, y: 0.4, z: 1.5}
+  freezeTimeOnSpawn: 0.5
 --- !u!4 &1370215146
 Transform:
   m_ObjectHideFlags: 0
@@ -2918,7 +2919,7 @@ Transform:
   m_GameObject: {fileID: 1370215144}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.33014, y: -0.48, z: 22.89}
+  m_LocalPosition: {x: -0.84, y: 33.28, z: 94.01}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9054,7 +9055,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2753824119739724577, guid: 3873c1f295811864b87cc017694e6a1b, type: 3}
       propertyPath: maxSpeed
-      value: 4
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5629707842644440228, guid: 3873c1f295811864b87cc017694e6a1b, type: 3}
       propertyPath: m_BackGroundColor.b
