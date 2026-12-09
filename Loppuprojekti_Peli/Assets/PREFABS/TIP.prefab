@@ -128,6 +128,7 @@ MonoBehaviour:
   itemName: Aktivoitava kohde
   interactSound: {fileID: 0}
   destroyOnInteract: 1
+  destroyParent: 1
   itemData: {fileID: 11400000, guid: 142a9b0c30642cd48a7afbd514b95e94, type: 2}
   onInteractAction:
     m_PersistentCalls:
