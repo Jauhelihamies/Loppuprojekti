@@ -1895,6 +1895,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8952490199034583684, guid: d22bc7dc198c35c4a979f44ed93a8cc3, type: 3}
   m_PrefabInstance: {fileID: 426512450}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &488331379 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2753824119739724577, guid: 3873c1f295811864b87cc017694e6a1b, type: 3}
+  m_PrefabInstance: {fileID: 1037068121}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 295544b06086cd5448388bc60e71e740, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
 --- !u!1001 &497813422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3602,7 +3613,8 @@ GameObject:
   - component: {fileID: 875975872}
   - component: {fileID: 875975871}
   - component: {fileID: 875975874}
-  m_Layer: 0
+  - component: {fileID: 875975875}
+  m_Layer: 3
   m_Name: Dog
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3725,6 +3737,38 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &875975875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 875975869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45edbfe197794b94d8bc4eab2794c922, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  itemName: Aktivoitava kohde
+  interactSound: {fileID: 0}
+  destroyOnInteract: 0
+  destroyParent: 0
+  itemData: {fileID: 0}
+  onInteractAction:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 875975874}
+        m_TargetAssemblyTypeName: Koira, Assembly-CSharp
+        m_MethodName: TriggerKoira
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 488331379}
+          m_ObjectArgumentAssemblyTypeName: Player, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
