@@ -1336,6 +1336,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 303458654}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &379646475
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5244068441180847998, guid: 6f2c8243a608086499ce75d4ec74cada, type: 3}
+      propertyPath: m_Name
+      value: FlowerMarble
+      objectReference: {fileID: 0}
+    - target: {fileID: 7130717438710716975, guid: 6f2c8243a608086499ce75d4ec74cada, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.4508125
+      objectReference: {fileID: 0}
+    - target: {fileID: 7130717438710716975, guid: 6f2c8243a608086499ce75d4ec74cada, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00000051788936
+      objectReference: {fileID: 0}
+    - target: {fileID: 7130717438710716975, guid: 6f2c8243a608086499ce75d4ec74cada, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.208646
+      objectReference: {fileID: 0}
+    - target: {fileID: 7130717438710716975, guid: 6f2c8243a608086499ce75d4ec74cada, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7130717438710716975, guid: 6f2c8243a608086499ce75d4ec74cada, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7130717438710716975, guid: 6f2c8243a608086499ce75d4ec74cada, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7130717438710716975, guid: 6f2c8243a608086499ce75d4ec74cada, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7130717438710716975, guid: 6f2c8243a608086499ce75d4ec74cada, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7130717438710716975, guid: 6f2c8243a608086499ce75d4ec74cada, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7130717438710716975, guid: 6f2c8243a608086499ce75d4ec74cada, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6f2c8243a608086499ce75d4ec74cada, type: 3}
 --- !u!1 &389317203
 GameObject:
   m_ObjectHideFlags: 0
@@ -5230,7 +5287,6 @@ GameObject:
   - component: {fileID: 1577596508}
   - component: {fileID: 1577596507}
   - component: {fileID: 1577596511}
-  - component: {fileID: 1577596506}
   - component: {fileID: 1577596505}
   - component: {fileID: 1577596504}
   m_Layer: 3
@@ -5373,59 +5429,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.0011693304
   m_Center: {x: 0.0003907585, y: 2.9103825e-10, z: 1.7462295e-10}
---- !u!114 &1577596506
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1577596502}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5606996b9bd37b4439bf156d1a7027e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExitDoorController
-  scoreCollector: {fileID: 1150215039}
-  venttiili: {fileID: 1577596503}
-  oviMetalli: {fileID: 781331400}
-  epaonnistuiAani: {fileID: 8300000, guid: 68737565d3947004198e1a7b536a5081, type: 3}
-  onnistuiAani: {fileID: 8300000, guid: 68737565d3947004198e1a7b536a5081, type: 3}
-  venttiiliPyorahdysAkseli: {x: 1, y: 0, z: 0}
-  pieniPyorahdysAsteet: 30
-  venttiiliPyorimisNopeus: 360
-  oviAvausAkseli: {x: 0, y: 0, z: 1}
-  oviAvausKulma: -90
-  animaatioKesto: 4
-  GameHasBeenWon:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UIImageFader, Assembly-CSharp
-        m_MethodName: FadeInAndLoadScene
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  GameHasBeenWon2:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ENDGAMECAMERA, Assembly-CSharp
-        m_MethodName: AktivoiVoittoKamera
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &1577596507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5446,9 +5449,9 @@ MonoBehaviour:
   onInteractAction:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1577596506}
-        m_TargetAssemblyTypeName: ExitDoorController, Assembly-CSharp
-        m_MethodName: YritaAvataOvi
+      - m_Target: {fileID: 1577596511}
+        m_TargetAssemblyTypeName: NextLevel, Assembly-CSharp
+        m_MethodName: Check
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5549,6 +5552,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 863060e64938ef34fa55eb8c2b8d3a4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextLevel
+  scoreCollector: {fileID: 1150215039}
+  sceneNimi: GAME
 --- !u!1 &1670659837
 GameObject:
   m_ObjectHideFlags: 0
@@ -7875,3 +7880,4 @@ SceneRoots:
   - {fileID: 1852562592}
   - {fileID: 781331400}
   - {fileID: 1150215038}
+  - {fileID: 379646475}
