@@ -1266,7 +1266,7 @@ MonoBehaviour:
   openY: 1.5721
   gateSpeed: 0.1
   easterEggMarbleCount: 250
-  easterEggSpawnInterval: 0.15
+  easterEggSpawnInterval: 0.2
 --- !u!1 &2216334445292147641
 GameObject:
   m_ObjectHideFlags: 0

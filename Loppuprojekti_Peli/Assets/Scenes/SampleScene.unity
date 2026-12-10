@@ -2107,6 +2107,7 @@ MonoBehaviour:
   itemName: Aktivoitava kohde
   interactSound: {fileID: 0}
   destroyOnInteract: 0
+  destroyParent: 0
   itemData: {fileID: 0}
   onInteractAction:
     m_PersistentCalls:
@@ -2150,6 +2151,7 @@ MonoBehaviour:
   itemName: Aktivoitava kohde
   interactSound: {fileID: 0}
   destroyOnInteract: 0
+  destroyParent: 0
   itemData: {fileID: 0}
   onInteractAction:
     m_PersistentCalls:
@@ -2193,6 +2195,7 @@ MonoBehaviour:
   itemName: Aktivoitava kohde
   interactSound: {fileID: 0}
   destroyOnInteract: 0
+  destroyParent: 0
   itemData: {fileID: 0}
   onInteractAction:
     m_PersistentCalls:
@@ -2236,6 +2239,7 @@ MonoBehaviour:
   itemName: Aktivoitava kohde
   interactSound: {fileID: 0}
   destroyOnInteract: 0
+  destroyParent: 0
   itemData: {fileID: 0}
   onInteractAction:
     m_PersistentCalls:
@@ -2279,6 +2283,7 @@ MonoBehaviour:
   itemName: Aktivoitava kohde
   interactSound: {fileID: 0}
   destroyOnInteract: 0
+  destroyParent: 0
   itemData: {fileID: 0}
   onInteractAction:
     m_PersistentCalls:
@@ -3311,6 +3316,7 @@ MonoBehaviour:
   itemName: Aktivoitava kohde
   interactSound: {fileID: 0}
   destroyOnInteract: 0
+  destroyParent: 0
   itemData: {fileID: 0}
   onInteractAction:
     m_PersistentCalls:

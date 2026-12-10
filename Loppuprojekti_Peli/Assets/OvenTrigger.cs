@@ -43,10 +43,12 @@ public class OvenTrigger : MonoBehaviour
 
         if (iceObject == null) yield break;
 
+        // UUSI: Soitetaan sulamis‰‰ni heti kun sulaminen alkaa
+        ovenController.PlayMeltSound();
+
         Vector3 startScale = iceObject.transform.localScale;
         float elapsed = 0f;
         float duration = ovenController.meltDuration;
-
         // Kutistetaan kuutiota (toimii samalla tavalla molemmille tageille)
         while (elapsed < duration)
         {

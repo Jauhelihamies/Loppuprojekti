@@ -19,13 +19,19 @@ public class OvenController : MonoBehaviour
     [Tooltip("Prefab, joksi j‰‰ muuttuu (esim. vesil‰t‰kkˆ tai hˆyryefekti)")]
     public GameObject meltedPrefab;
 
+    [Header("ƒ‰niefektit")]
+    [Tooltip("AudioSource, josta uunin ‰‰net soitetaan (luodaan automaattisesti jos tyhj‰)")]
+    public AudioSource audioSource;
+    public AudioClip openSound;
+    public AudioClip closeSound;
+    public AudioClip meltSound;
+
     private Quaternion closedRotation;
     private Quaternion openRotation;
     private Coroutine moveCoroutine;
     private Coroutine delayCoroutine;
     private bool isOpen = false;
 
-    // UUSI: Pit‰‰ kirjaa siit‰, onko ovea avattu koskaan
     public bool HasBeenOpenedOnce { get; private set; } = false;
 
     void Start()
@@ -33,6 +39,16 @@ public class OvenController : MonoBehaviour
         if (doorTransform == null)
         {
             doorTransform = transform;
+        }
+
+        // Haetaan tai lis‰t‰‰n AudioSource automaattisesti
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+            if (audioSource == null)
+            {
+                audioSource = gameObject.AddComponent<AudioSource>();
+            }
         }
 
         closedRotation = doorTransform.localRotation;
@@ -60,7 +76,8 @@ public class OvenController : MonoBehaviour
         else
         {
             isOpen = true;
-            HasBeenOpenedOnce = true; // Merkit‰‰n ovi avatuksi!
+            HasBeenOpenedOnce = true;
+            PlaySound(openSound); // Soitetaan avaus‰‰ni
             MoveDoor(openRotation);
         }
     }
@@ -69,12 +86,26 @@ public class OvenController : MonoBehaviour
     {
         if (!isOpen) return;
         isOpen = false;
+        PlaySound(closeSound); // Soitetaan sulkemis‰‰ni
         MoveDoor(closedRotation);
+    }
+
+    // Julkinen metodi, jota OvenTrigger kutsuu sulamisen alkaessa
+    public void PlayMeltSound()
+    {
+        PlaySound(meltSound);
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+        {
+            audioSource.PlayOneShot(clip);
+        }
     }
 
     public void TriggerCloseWithDelay()
     {
-        // Jos ovi on jo kiinni tai sulkemisajastin on jo k‰ynniss‰, ei aloiteta alusta
         if (!isOpen || delayCoroutine != null) return;
 
         delayCoroutine = StartCoroutine(CloseAfterDelayRoutine());
@@ -84,7 +115,7 @@ public class OvenController : MonoBehaviour
     {
         yield return new WaitForSeconds(closeDelay);
         CloseOven();
-        delayCoroutine = null; // Nollataan ajastin seuraavaa kertaa varten
+        delayCoroutine = null;
     }
 
     private void MoveDoor(Quaternion targetRotation)
