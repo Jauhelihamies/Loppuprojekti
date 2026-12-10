@@ -8,7 +8,7 @@ using Unity.VisualScripting;
 
 public class AkvaarioScript : IPuzzle
 {
-    private int winPaino = 20;
+    [SerializeField] private int winPaino = 20;
     [SerializeField] private int nytPaino = 0;
     private List<Kala> kalat = new List<Kala>();
 

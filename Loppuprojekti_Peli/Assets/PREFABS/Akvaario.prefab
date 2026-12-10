@@ -192,6 +192,7 @@ GameObject:
   - component: {fileID: 6565329151791742250}
   - component: {fileID: 1004170957006522882}
   - component: {fileID: 8998651989771368853}
+  - component: {fileID: 7302671232228524271}
   m_Layer: 0
   m_Name: Akvaario
   m_TagString: Untagged
@@ -207,7 +208,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5889968572142319685}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 3.14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -235,8 +236,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.22, y: 0.98, z: 0.64}
-  m_Center: {x: 0, y: 0.79, z: 0}
+  m_Size: {x: 1.22, y: 0.58, z: 0.64}
+  m_Center: {x: 0, y: 1.01, z: 0}
 --- !u!114 &8998651989771368853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -251,6 +252,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AkvaarioScript
   nytPaino: 0
   countText: {fileID: 8790139989728769657}
+--- !u!65 &7302671232228524271
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5889968572142319685}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.3, y: 0.4, z: 0.75}
+  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!1001 &4227569334123081310
 PrefabInstance:
   m_ObjectHideFlags: 0
