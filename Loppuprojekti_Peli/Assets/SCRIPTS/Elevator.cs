@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ElevatorController : MonoBehaviour
 {
@@ -10,10 +11,22 @@ public class ElevatorController : MonoBehaviour
     public float speed = 3.0f;
     public string playerTag = "Player";
 
+    [Header("Easter Egg -asetukset")]
+    [Tooltip("Raahaa t‰h‰n scenest‰ erillinen trigger-objekti, jossa on EasterEggZone-skripti")]
+    public EasterEggZone easterEggZone;
+    [Tooltip("Kuinka monta sekuntia ensimm‰isest‰ k‰ynnistyksest‰ pelaajalla on aikaa koskettaa triggeri‰")]
+    public float timeLimit = 3.0f;
+    public UnityEvent onEasterEggTriggered;
+
     private Vector3 targetPosition;
     private bool isMoving = false;
     private bool goingToB = true;
     private CharacterController playerController;
+
+    // Kertaluontoisen ajastimen muuttujat
+    private bool hasTimerStarted = false;
+    private bool timerFinished = false;
+    private float timer = 0f;
 
     void Start()
     {
@@ -26,15 +39,36 @@ public class ElevatorController : MonoBehaviour
 
     void Update()
     {
+        // Kertaluontoinen Easter Egg -ajastin
+        if (hasTimerStarted && !timerFinished)
+        {
+            // Jos pelaaja ehti koskettaa triggeri‰, pys‰ytet‰‰n ja lukitaan ajastin lopullisesti
+            if (easterEggZone != null && easterEggZone.hasPlayerEntered)
+            {
+                timerFinished = true;
+            }
+            else
+            {
+                timer += Time.deltaTime;
+
+                // Jos aika loppui eik‰ pelaaja koskaan osunut triggeriin -> Easter Egg!
+                if (timer >= timeLimit)
+                {
+                    timerFinished = true;
+                    Debug.Log("EASTER EGG LAUKESI: Pelaaja ei koskettanut triggeri‰ ajoissa!");
+                    onEasterEggTriggered?.Invoke();
+                }
+            }
+        }
+
+        // Hissin normaali liike
         if (isMoving)
         {
             Vector3 oldPosition = transform.position;
             transform.position = Vector3.MoveTowards(transform.position, targetPosition, speed * Time.deltaTime);
 
-            // Lasketaan tarkka matka, jonka hissi liikkui t‰ll‰ ruudulla
             Vector3 movementDelta = transform.position - oldPosition;
 
-            // Jos pelaaja on hississ‰, siirret‰‰n h‰nt‰ tismalleen saman verran
             if (playerController != null)
             {
                 playerController.Move(movementDelta);
@@ -55,6 +89,13 @@ public class ElevatorController : MonoBehaviour
         targetPosition = goingToB ? pointB.position : pointA.position;
         goingToB = !goingToB;
         isMoving = true;
+
+        // K‰ynnist‰‰ ajastimen VAIN ensimm‰isell‰ kerralla kun funktiota kutsutaan
+        if (!hasTimerStarted)
+        {
+            hasTimerStarted = true;
+            timer = 0f;
+        }
     }
 
     private void OnTriggerEnter(Collider other)
