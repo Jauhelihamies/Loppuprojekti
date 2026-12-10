@@ -9819,7 +9819,7 @@ MonoBehaviour:
   groundCheckDistance: 1.1
   groundLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
 --- !u!82 &2127645849
 AudioSource:
   m_ObjectHideFlags: 0

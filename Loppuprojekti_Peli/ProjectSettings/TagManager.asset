@@ -8,6 +8,8 @@ TagManager:
   - Battery
   - ICE
   - FAKE_ICE
+  - Pin
+  - Marble
   layers:
   - Default
   - TransparentFX
