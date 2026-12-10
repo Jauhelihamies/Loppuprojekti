@@ -10,7 +10,7 @@ public class Koira : MonoBehaviour
 
     private bool saavutettu = false; //kun saavuttaa m‰‰r‰n, muuttuu trueksi.
 
-    public UnityAction KoiraTehty;
+    public UnityEvent KoiraTehty;
 
     public void TriggerKoira(Player player)
     {
