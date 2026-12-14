@@ -15,12 +15,12 @@ public class LeverPuzzleManager : MonoBehaviour
     [Header("Tapahtuma, kun puzzle ratkeaa")]
     public UnityEvent onPuzzleSolved;
 
+    private bool isSolved = false;
+
     private void Start()
     {
-        // Alustetaan taulukko vipujen m‰‰r‰n mukaan
         leverStates = new bool[leverObjects.Length];
 
-        // Luodaan silmukka, joka pyˆrii kunnes arvottu tilanne EI ole voittotilanne
         bool isSolutionAtStart = true;
         while (isSolutionAtStart)
         {
@@ -29,37 +29,31 @@ public class LeverPuzzleManager : MonoBehaviour
                 leverStates[i] = Random.value > 0.5f;
             }
 
-            // Tarkistetaan, tuliko vahingossa heti oikea vastaus
             isSolutionAtStart = true;
             for (int i = 0; i < correctSolution.Length; i++)
             {
                 if (leverStates[i] != correctSolution[i])
                 {
-                    isSolutionAtStart = false; // Lˆytyi eroavaisuus, eli alkutilanne on uniikki!
+                    isSolutionAtStart = false;
                     break;
                 }
             }
         }
 
-        // Nyt kun meill‰ on varmasti uniikki alkutilanne, asetetaan vivut paikoilleen
         for (int i = 0; i < leverObjects.Length; i++)
         {
             if (leverObjects[i] == null) continue;
             leverObjects[i].SetInitialState(leverStates[i]);
         }
-
-        // Poistettu CheckSolution t‰‰lt‰, koska tied‰mme sen olevan nyt false!
     }
-
 
     public void ToggleLever(int leverIndex)
     {
+        if (isSolved) return;
         if (leverIndex < 0 || leverIndex >= leverStates.Length) return;
 
-        // Vaihdetaan tilaa managerissa (true -> false tai false -> true)
         leverStates[leverIndex] = !leverStates[leverIndex];
 
-        // Pakotetaan vipu liikkumaan t‰sm‰lleen managerin m‰‰r‰‰m‰‰n tilaan
         if (leverObjects[leverIndex] != null)
         {
             leverObjects[leverIndex].ForceLeverVisualState(leverStates[leverIndex]);
@@ -70,6 +64,8 @@ public class LeverPuzzleManager : MonoBehaviour
 
     private void CheckSolution()
     {
+        if (isSolved) return;
+
         for (int i = 0; i < correctSolution.Length; i++)
         {
             if (leverStates[i] != correctSolution[i])
@@ -78,7 +74,9 @@ public class LeverPuzzleManager : MonoBehaviour
             }
         }
 
+        isSolved = true;
         Debug.Log("Puzzle ratkaistu!");
+
         if (onPuzzleSolved != null)
         {
             onPuzzleSolved.Invoke();

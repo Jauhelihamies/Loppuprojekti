@@ -8,6 +8,7 @@ public class Player : MonoBehaviour
 {
     [Header("Movement Settings")]
     public float maxSpeed = 5.5f;
+    public float sprintSpeed = 8.5f;
     public float walkSpeed = 2.86f;
     public float acceleration = 10f;
     public float airAcceleration = 80f;
@@ -25,6 +26,7 @@ public class Player : MonoBehaviour
     [Header("Interaction Settings")]
     public float interactRange = 3f;
     public LayerMask interactableLayer;
+    public LayerMask dragLayer;
     public float holdDuration = 1.0f;
     [Tooltip("Kuinka nopeasti latauspalkki valuu takaisin nollaan (esim. 2 = kaksinkertaisella nopeudella)")]
     public float drainSpeed = 2.0f;
@@ -33,6 +35,7 @@ public class Player : MonoBehaviour
     public Image crosshairImage;
     public Color normalCrosshairColor = Color.white;
     public Color interactCrosshairColor = Color.green;
+    public Color dragCrosshairColor = Color.yellow;
     public Slider interactSlider;
 
     [Header("Inventory Settings")]
@@ -44,7 +47,6 @@ public class Player : MonoBehaviour
     public Image[] slotBackgrounds = new Image[3];
     [Tooltip("Raahaa t‰h‰n Slot-objektien alta lˆytyv‰t lapsi-Imaget (Icon)")]
     public Image[] slotIcons = new Image[3];
-
     public Color activeSlotColor = new Color(1f, 0.6f, 0f, 0.8f);
     public Color inactiveSlotColor = new Color(0.2f, 0.2f, 0.2f, 0.5f);
 
@@ -58,8 +60,6 @@ public class Player : MonoBehaviour
     private float verticalRotation = 0f;
     private bool isJumpPressed;
     private bool isWalking;
-
-   
 
     // Interaktio-optimointi ja hold-valutus
     private bool isHoldingInteract;
@@ -79,7 +79,6 @@ public class Player : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        // Etsit‰‰n skenest‰ "InventoryBar" niminen paneeli dynaamisesti
         GameObject invBar = GameObject.Find("InventoryBar");
         if (invBar != null)
         {
@@ -92,7 +91,6 @@ public class Player : MonoBehaviour
                 if (slotTransform != null)
                 {
                     slotBackgrounds[i] = slotTransform.GetComponent<Image>();
-
                     Transform iconTransform = slotTransform.Find("Icon");
                     if (iconTransform != null)
                     {
@@ -105,7 +103,6 @@ public class Player : MonoBehaviour
         hasSlider = interactSlider != null;
         hasCrosshair = crosshairImage != null;
 
-        // P‰ivitet‰‰n UI heti alussa
         UpdateInventoryUI();
     }
 
@@ -114,15 +111,12 @@ public class Player : MonoBehaviour
         HandleMouseLook();
         UpdateCrosshairAndHold();
         CalculateWishDirection();
-
-
     }
 
     void FixedUpdate()
     {
         HandleMovement();
     }
-
 
     public void LaunchPlayer(Vector3 launchVelocity)
     {
@@ -148,18 +142,18 @@ public class Player : MonoBehaviour
 
         Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
 
-        bool hitSomething = interactableLayer != 0
-            ? Physics.Raycast(ray, out RaycastHit hit, interactRange, interactableLayer)
-            : Physics.Raycast(ray, out hit, interactRange);
-
+        // 1. Tarkistetaan ensin Interactable-kohteet omalla interactRange-et‰isyydell‰ (korkeampi prioriteetti)
         InteractableItem itemUnderCursor = null;
+        bool hitInteract = interactableLayer != 0
+            ? Physics.Raycast(ray, out RaycastHit interactHit, interactRange, interactableLayer)
+            : Physics.Raycast(ray, out interactHit, interactRange);
 
-        if (hitSomething)
+        if (hitInteract)
         {
-            if (hit.transform != lastHitTransform)
+            if (interactHit.transform != lastHitTransform)
             {
-                lastHitTransform = hit.transform;
-                currentTargetItem = hit.collider.GetComponent<InteractableItem>();
+                lastHitTransform = interactHit.transform;
+                currentTargetItem = interactHit.collider.GetComponent<InteractableItem>();
             }
             itemUnderCursor = currentTargetItem;
         }
@@ -169,11 +163,34 @@ public class Player : MonoBehaviour
             currentTargetItem = null;
         }
 
-        if (hasCrosshair)
+        // 2. Tarkistetaan DRAG-kohteet ilman et‰isyysrajaa
+        bool canDragTarget = false;
+        if (dragLayer != 0 && Physics.Raycast(ray, out RaycastHit dragHit, Mathf.Infinity, dragLayer))
         {
-            crosshairImage.color = (itemUnderCursor != null) ? interactCrosshairColor : normalCrosshairColor;
+            if (dragHit.transform.TryGetComponent<Rigidbody>(out _))
+            {
+                canDragTarget = true;
+            }
         }
 
+        // 3. P‰ivitet‰‰n t‰ht‰imen v‰ri (Interactable-itemill‰ korkein prioriteetti)
+        if (hasCrosshair)
+        {
+            if (itemUnderCursor != null)
+            {
+                crosshairImage.color = interactCrosshairColor;
+            }
+            else if (canDragTarget)
+            {
+                crosshairImage.color = dragCrosshairColor;
+            }
+            else
+            {
+                crosshairImage.color = normalCrosshairColor;
+            }
+        }
+
+        // 4. Latauspalkki ja interaktio
         if (itemUnderCursor != null && isHoldingInteract)
         {
             if (hasSlider && !interactSlider.gameObject.activeSelf)
@@ -233,7 +250,23 @@ public class Player : MonoBehaviour
         wishDir = transform.forward * moveInput.y + transform.right * moveInput.x;
         wishDir.y = 0;
         wishDir.Normalize();
-        currentMaxSpeed = isWalking ? walkSpeed : maxSpeed;
+
+        // Luetaan suoraanShift-n‰pp‰imen tila joka framella, jotta se ei j‰‰ jumiin
+        bool shiftHeld = Keyboard.current != null &&
+                         (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed);
+
+        if (isWalking)
+        {
+            currentMaxSpeed = walkSpeed;
+        }
+        else if (shiftHeld)
+        {
+            currentMaxSpeed = sprintSpeed;
+        }
+        else
+        {
+            currentMaxSpeed = maxSpeed;
+        }
     }
 
     private void HandleMovement()
@@ -242,11 +275,8 @@ public class Player : MonoBehaviour
 
         if (isGrounded)
         {
-            if (velocity.y < 0)
-                velocity.y = -2f;
-
+            if (velocity.y < 0) velocity.y = -2f;
             float wishSpeed = wishDir.magnitude * currentMaxSpeed;
-
             ApplyFriction();
             Accelerate(wishDir, wishSpeed, acceleration);
 
@@ -258,7 +288,7 @@ public class Player : MonoBehaviour
         }
         else
         {
-            float wishSpeed = wishDir.magnitude * maxSpeed;
+            float wishSpeed = wishDir.magnitude * currentMaxSpeed;
             velocity.y -= gravity * Time.fixedDeltaTime;
             Accelerate(wishDir, wishSpeed, airAcceleration);
         }
@@ -275,8 +305,7 @@ public class Player : MonoBehaviour
         if (addSpeed <= 0) return;
 
         float accelSpeed = accel * Time.fixedDeltaTime * targetSpeed;
-        if (accelSpeed > addSpeed)
-            accelSpeed = addSpeed;
+        if (accelSpeed > addSpeed) accelSpeed = addSpeed;
 
         velocity.x += accelSpeed * targetDir.x;
         velocity.z += accelSpeed * targetDir.z;
@@ -292,12 +321,9 @@ public class Player : MonoBehaviour
 
         float control = (speed < stopSpeed) ? stopSpeed : speed;
         float drop = control * friction * Time.fixedDeltaTime;
-
         float newSpeed = speed - drop;
         if (newSpeed < 0) newSpeed = 0;
-
-        if (speed > 0)
-            newSpeed /= speed;
+        if (speed > 0) newSpeed /= speed;
 
         velocity.x *= newSpeed;
         velocity.z *= newSpeed;
@@ -317,7 +343,6 @@ public class Player : MonoBehaviour
             {
                 if (inventory[i] != null && inventory[i].itemIcon != null)
                 {
-
                     slotIcons[i].sprite = inventory[i].itemIcon;
                     slotIcons[i].color = Color.white;
                 }
@@ -329,6 +354,7 @@ public class Player : MonoBehaviour
             }
         }
     }
+
     public void AddItemToInventory(InventoryItemData item)
     {
         for (int i = 0; i < inventory.Length; i++)
@@ -336,74 +362,62 @@ public class Player : MonoBehaviour
             if (inventory[i] == null)
             {
                 inventory[i] = item;
-
                 UpdateInventoryUI();
                 return;
             }
         }
+
         inventory[currentSlot] = item;
         UpdateInventoryUI();
     }
+
     public void OnSwitchSlot1(InputValue value) { if (value.isPressed) SwitchSlot(0); }
     public void OnSwitchSlot2(InputValue value) { if (value.isPressed) SwitchSlot(1); }
     public void OnSwitchSlot3(InputValue value) { if (value.isPressed) SwitchSlot(2); }
+
     public void OnUseItem(InputValue value)
     {
         if (!value.isPressed) return;
+
         if (inventory[currentSlot] != null)
         {
             inventory[currentSlot].UseItem(this);
             inventory[currentSlot] = null;
             UpdateInventoryUI();
         }
-        else
-        {
-     
-        }
     }
 
-    /// <summary>
-    /// Palauttaa tietyn k‰dess‰ olevan itemin (jolla on sama itemName.)
-    /// </summary>
-    /// <param name="name">Mink‰ itemin haluaa. InventoryItemData itemName pit‰‰ nimet‰ samaksi.</param>
-    /// <returns></returns>
     public InventoryItemData? GetItemWithItemName(string name)
     {
         InventoryItemData item = inventory[currentSlot];
         if (item != null && item.itemName == name)
         {
-            //tyhjenn‰ se kohta inventorysta
             inventory[currentSlot] = null;
             UpdateInventoryUI();
             return item;
         }
         return null;
-        /*foreach (InventoryItemData item in inventory)
-        {
-            if (item!= null && item.itemName == tag)
-            {
-                inventory[Array.IndexOf(inventory, item)] = null;
-                UpdateInventoryUI();
-                return item;
-            }
-        }*/
     }
+
     private void SwitchSlot(int newSlot)
     {
         currentSlot = newSlot;
-        string currentItemName = inventory[currentSlot] != null ? inventory[currentSlot].itemName : "Tyhj‰";
-
         UpdateInventoryUI();
     }
+
     private void HandleMouseLook()
     {
         if (cameraTransform == null) return;
+
         float mouseX = lookInput.x * mouseSensitivity * Time.deltaTime * 100f;
         float mouseY = lookInput.y * mouseSensitivity * Time.deltaTime * 100f;
+
         transform.Rotate(Vector3.up * mouseX);
+
         verticalRotation -= mouseY;
         verticalRotation = Mathf.Clamp(verticalRotation, -upDownRange, upDownRange);
         cameraTransform.localRotation = Quaternion.Euler(verticalRotation, 0f, 0f);
+
         lookInput = Vector2.zero;
     }
 }
