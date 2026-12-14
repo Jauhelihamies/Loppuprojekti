@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Battery
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPrefabItemData
   itemName: Battery
-  itemIcon: {fileID: 21300000, guid: 274f9bcb54133c74bb0d055c8bcef926, type: 3}
+  itemIcon: {fileID: 21300000, guid: 9f08817e10978c1428ebb50e4de5d218, type: 3}
   useSound: {fileID: 0}
   prefabToSpawn: {fileID: 7002359936782171739, guid: 002534875fadeed48a22d650cc0fae3b, type: 3}
   spawnOffset: {x: 0, y: 0.5, z: 1}
