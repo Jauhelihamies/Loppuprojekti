@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 9153549986260835079}
   - component: {fileID: 7913664091469090404}
   - component: {fileID: 3756472811910278337}
+  - component: {fileID: 6509865976223092822}
   m_Layer: 3
   m_Name: Tip 1
   m_TagString: Untagged
@@ -133,6 +134,27 @@ MonoBehaviour:
   onInteractAction:
     m_PersistentCalls:
       m_Calls: []
+--- !u!135 &6509865976223092822
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4455479911602037865}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.015
+  m_Center: {x: 0.000059625607, y: -0.00005672034, z: 0.000026313515}
 --- !u!1 &4939910626929056429
 GameObject:
   m_ObjectHideFlags: 0
@@ -162,8 +184,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -9.36117, y: -1.8357671, z: 13.948709}
-  m_LocalScale: {x: 30, y: 20, z: 30}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 35, y: 23.333332, z: 35}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3606149767374111426}
   m_Father: {fileID: 0}
@@ -222,5 +244,5 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.03
+  m_Radius: 0.04
   m_Center: {x: 0, y: 0, z: 0}
