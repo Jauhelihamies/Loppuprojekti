@@ -8,12 +8,25 @@ public class FlyingDevice : MonoBehaviour
     public float moveSpeed = 12f;
     public float flyHeightSpeed = 6f;
 
+    [Header("Työntömoottorit (Particles)")]
+    public ParticleSystem[] thrusterParticles; // Aseta tähän kaikki 3 partikkelisysteemiä
+    public float idleEmissionRate = 15f;       // Teho paikallaan leijuessa
+    public float maxEmissionRate = 70f;        // Teho täydessä vauhdissa
+
+    [Header("Tuulen ääni (Audio)")]
+    public AudioSource windAudioSource; // Vedä tähän AudioSource-komponentti
+    [Range(0f, 1f)]
+    public float maxWindVolume = 0.8f;  // Maksimi äänenvoimakkuus täydessä vauhdissa
+    public float windFadeSpeed = 3f;    // Kuinka nopeasti ääni voimistuu ja vaimenee (Fade in/out)
+    public float minPitch = 0.85f;      // Äänenkorkeus hitaassa vauhdissa
+    public float maxPitch = 1.25f;      // Äänenkorkeus täydessä vauhdissa
+
     [Header("Ohjaussauvan (Steering) animaatio")]
-    public Transform steeringStick; // Vedä Hierarchyssa näkyvä "Steering"-objekti tähän
-    public float maxTiltAngle = 20f; // Kuinka monta astetta sauva kallistuu enintään
-    public float stickSmoothSpeed = 10f; // Kuinka nopeasti sauva reagoi ja palautuu keskelle
-    public bool invertPitch = false; // Ruksita, jos sauva kallistuu eteen/taakse väärään suuntaan
-    public bool invertRoll = false;  // Ruksita, jos sauva kallistuu sivulle väärään suuntaan
+    public Transform steeringStick;
+    public float maxTiltAngle = 20f;
+    public float stickSmoothSpeed = 10f;
+    public bool invertPitch = false;
+    public bool invertRoll = false;
 
     [Header("Ajoneuvokamera & Filtteri")]
     public Camera vehicleCamera;
@@ -39,7 +52,6 @@ public class FlyingDevice : MonoBehaviour
     private float cameraPitch = 15f;
     private float currentYaw = 0f;
 
-    // Ohjaussauvan alkurotaatio ja nykytila
     private Quaternion initialSteeringRotation;
     private float currentForwardInput = 0f;
     private float currentSideInput = 0f;
@@ -49,10 +61,26 @@ public class FlyingDevice : MonoBehaviour
         deviceRb = GetComponent<Rigidbody>();
         currentYaw = transform.eulerAngles.y;
 
-        // Tallennetaan Steering-objektin alkuperäinen asento (esim. X: -89.98)
         if (steeringStick != null)
         {
             initialSteeringRotation = steeringStick.localRotation;
+        }
+
+        // Varmistetaan, että moottorien partikkelit ovat pois päältä pelin alkaessa
+        if (thrusterParticles != null)
+        {
+            foreach (var ps in thrusterParticles)
+            {
+                if (ps != null) ps.Stop();
+            }
+        }
+
+        // Varmistetaan, että tuulen ääni alkaa nollasta ja pyörii taustalla silmukkana
+        if (windAudioSource != null)
+        {
+            windAudioSource.volume = 0f;
+            windAudioSource.loop = true;
+            if (!windAudioSource.isPlaying) windAudioSource.Play();
         }
 
         if (vehicleCamera != null) vehicleCamera.gameObject.SetActive(false);
@@ -73,6 +101,15 @@ public class FlyingDevice : MonoBehaviour
         currentPlayer = player;
         isFlying = true;
         currentYaw = transform.eulerAngles.y;
+
+        // Käynnistetään työntömoottorien partikkelisysteemit
+        if (thrusterParticles != null)
+        {
+            foreach (var ps in thrusterParticles)
+            {
+                if (ps != null) ps.Play();
+            }
+        }
 
         playerCamera = player.GetComponentInChildren<Camera>();
         if (playerCamera != null)
@@ -107,7 +144,15 @@ public class FlyingDevice : MonoBehaviour
 
     public void StopMobile()
     {
+
         if (!isFlying || currentPlayer == null) return;
+        if (thrusterParticles != null)
+        {
+            foreach (var ps in thrusterParticles)
+            {
+                if (ps != null) ps.Stop();
+            }
+        }
 
         if (vehicleCamera != null) vehicleCamera.gameObject.SetActive(false);
         if (cameraFilterVolume != null) cameraFilterVolume.enabled = false;
@@ -130,9 +175,11 @@ public class FlyingDevice : MonoBehaviour
         if (playerControllerScript != null)
             playerControllerScript.enabled = true;
 
-        // Nollataan syötteet, jotta sauva palautuu keskelle
         currentForwardInput = 0f;
         currentSideInput = 0f;
+
+        // Pysäytetään aluksen liike, jotta tuuli feidaa ulos
+        if (deviceRb != null) deviceRb.linearVelocity = Vector3.zero;
 
         currentPlayer = null;
         isFlying = false;
@@ -140,8 +187,9 @@ public class FlyingDevice : MonoBehaviour
 
     void Update()
     {
-        // Päivitetään ohjaussauvan asento aina (myös poistuessa, jotta se palaa keskelle)
+        UpdateThrusters();
         UpdateSteeringStick();
+        UpdateWindAudio();
 
         if (!isFlying) return;
 
@@ -180,10 +228,8 @@ public class FlyingDevice : MonoBehaviour
         if (Keyboard.current.spaceKey.isPressed) verticalMove += 1f;
         if (Keyboard.current.leftCtrlKey.isPressed) verticalMove -= 1f;
 
-        // Tallennetaan syötteet ohjaussauvan animaatiota varten
         currentForwardInput = moveForward;
 
-        // Yhdistetään A/D-liike ja hiiren sivuttaiskääntö sauvan kallistukseen
         float mouseTurnInput = Mouse.current != null ? Mathf.Clamp(Mouse.current.delta.ReadValue().x * 0.1f, -1f, 1f) : 0f;
         currentSideInput = Mathf.Clamp(moveRight + mouseTurnInput, -1f, 1f);
 
@@ -193,10 +239,32 @@ public class FlyingDevice : MonoBehaviour
         Vector3 movement = (flatForward * moveForward * moveSpeed)
                          + (flatRight * moveRight * moveSpeed)
                          + (Vector3.up * verticalMove * flyHeightSpeed);
+
         deviceRb.linearVelocity = movement;
+
+        // ESTÄÄ AJELEHTIMISEN: Nollataan törmäyksistä syntyvä pyörimisliike joka ruudulla
+        deviceRb.angularVelocity = Vector3.zero;
 
         Quaternion targetRotation = Quaternion.Euler(0f, currentYaw, 0f);
         deviceRb.MoveRotation(targetRotation);
+
+    }
+
+    private void UpdateThrusters()
+    {
+        if (!isFlying || thrusterParticles == null || deviceRb == null) return;
+
+        float speedRatio = Mathf.Clamp01(deviceRb.linearVelocity.magnitude / moveSpeed);
+        float currentRate = Mathf.Lerp(idleEmissionRate, maxEmissionRate, speedRatio);
+
+        foreach (var ps in thrusterParticles)
+        {
+            if (ps != null)
+            {
+                var emission = ps.emission;
+                emission.rateOverTime = currentRate;
+            }
+        }
     }
 
     private void UpdateSteeringStick()
@@ -206,15 +274,23 @@ public class FlyingDevice : MonoBehaviour
         float pitchDir = invertPitch ? -1f : 1f;
         float rollDir = invertRoll ? -1f : 1f;
 
-        // Lasketaan kallistuskulmat syötteiden perusteella.
-        // Huom: Koska Blenderistä tuodun mallin X-rotaatio on -89.98, 
-        // paikallinen Z-akseli vastaa yleensä sivuttaiskallistusta ja X-akseli eteen/taakse-kallistusta.
         float tiltX = currentForwardInput * maxTiltAngle * pitchDir;
         float tiltY = -currentSideInput * maxTiltAngle * rollDir;
 
         Quaternion targetTilt = initialSteeringRotation * Quaternion.Euler(tiltX, tiltY, 0f);
-
-        // Käännetään sauvaa pehmeästi kohti tavoiteasentoa
         steeringStick.localRotation = Quaternion.Slerp(steeringStick.localRotation, targetTilt, Time.deltaTime * stickSmoothSpeed);
+    }
+
+    private void UpdateWindAudio()
+    {
+        if (windAudioSource == null || deviceRb == null) return;
+
+        float currentSpeed = deviceRb.linearVelocity.magnitude;
+        float speedRatio = Mathf.Clamp01(currentSpeed / moveSpeed);
+
+        float targetVolume = isFlying ? (speedRatio * maxWindVolume) : 0f;
+        windAudioSource.volume = Mathf.Lerp(windAudioSource.volume, targetVolume, Time.deltaTime * windFadeSpeed);
+        float targetPitch = Mathf.Lerp(minPitch, maxPitch, speedRatio);
+        windAudioSource.pitch = Mathf.Lerp(windAudioSource.pitch, targetPitch, Time.deltaTime * windFadeSpeed);
     }
 }
