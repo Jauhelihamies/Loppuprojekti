@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class OvenController : MonoBehaviour
 {
@@ -25,7 +26,7 @@ public class OvenController : MonoBehaviour
     public AudioClip openSound;
     public AudioClip closeSound;
     public AudioClip meltSound;
-
+    public UnityEvent onPuzzleSolved2;
     private Quaternion closedRotation;
     private Quaternion openRotation;
     private Coroutine moveCoroutine;
@@ -94,6 +95,7 @@ public class OvenController : MonoBehaviour
     public void PlayMeltSound()
     {
         PlaySound(meltSound);
+        onPuzzleSolved2.Invoke();
     }
 
     private void PlaySound(AudioClip clip)

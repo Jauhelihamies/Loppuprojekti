@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class MarbleTrackController : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class MarbleTrackController : MonoBehaviour
     [Header("Easter Egg -asetukset")]
     public int easterEggMarbleCount = 20;
     public float easterEggSpawnInterval = 0.02f;
-
+    public UnityEvent onPuzzleSolved3;
     private enum PuzzleState { Playing, WonOnce, EasterEggActive, PermanentlyLocked }
     private PuzzleState currentState = PuzzleState.Playing;
 
@@ -69,6 +70,7 @@ public class MarbleTrackController : MonoBehaviour
     // Kutsutaan maaliin osuessa
     public void CompletePuzzle()
     {
+        onPuzzleSolved3.Invoke();
         // Siirtyy WonOnce-tilaan vain ensimmäisestä voitosta, jotta Easter egg ei nollaa lopullista lukitusta
         if (currentState == PuzzleState.Playing)
         {

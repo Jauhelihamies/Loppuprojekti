@@ -688,6 +688,96 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 66041501}
   m_Mesh: {fileID: 2534964839176971238, guid: fcaa4ed376d7ea44292895c6afc581a2, type: 3}
+--- !u!1 &66373097
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 66373102}
+  - component: {fileID: 66373101}
+  - component: {fileID: 66373099}
+  - component: {fileID: 66373098}
+  m_Layer: 0
+  m_Name: Cube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &66373098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66373097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68de8bf2334681644a44e5d4ad2d9016, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  onPuzzleSolved4:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 904464383}
+        m_TargetAssemblyTypeName: HorrorEasterEgg, Assembly-CSharp
+        m_MethodName: EventIsClose
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!65 &66373099
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66373097}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &66373101
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66373097}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &66373102
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 66373097}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 3.0432696, y: -21.04384, z: 93.75595}
+  m_LocalScale: {x: 6, y: 6, z: 6}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 785993864}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &67534766
 GameObject:
   m_ObjectHideFlags: 0
@@ -7094,7 +7184,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4423496324544088009, guid: 1fb0be406a2bf5641a1a0b9c91694e7c, type: 3}
       propertyPath: tarvittavatPallot
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5784234557376861685, guid: 1fb0be406a2bf5641a1a0b9c91694e7c, type: 3}
       propertyPath: m_LocalScale.x
@@ -8336,6 +8426,18 @@ MonoBehaviour:
       - m_Target: {fileID: 236973352}
         m_TargetAssemblyTypeName: Spawner, Assembly-CSharp
         m_MethodName: SpawnReward
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 904464383}
+        m_TargetAssemblyTypeName: HorrorEasterEgg, Assembly-CSharp
+        m_MethodName: EventIsClose
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -15006,6 +15108,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: Oven
       objectReference: {fileID: 0}
+    - target: {fileID: 7609203736620535182, guid: 81d49af152d48b342b078b4a384740ce, type: 3}
+      propertyPath: onPuzzleSolved2.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7609203736620535182, guid: 81d49af152d48b342b078b4a384740ce, type: 3}
+      propertyPath: onPuzzleSolved2.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7609203736620535182, guid: 81d49af152d48b342b078b4a384740ce, type: 3}
+      propertyPath: onPuzzleSolved2.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 904464383}
+    - target: {fileID: 7609203736620535182, guid: 81d49af152d48b342b078b4a384740ce, type: 3}
+      propertyPath: onPuzzleSolved2.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7609203736620535182, guid: 81d49af152d48b342b078b4a384740ce, type: 3}
+      propertyPath: onPuzzleSolved2.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: EventIsClose
+      objectReference: {fileID: 0}
+    - target: {fileID: 7609203736620535182, guid: 81d49af152d48b342b078b4a384740ce, type: 3}
+      propertyPath: onPuzzleSolved2.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: HorrorEasterEgg, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7609203736620535182, guid: 81d49af152d48b342b078b4a384740ce, type: 3}
+      propertyPath: onPuzzleSolved2.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8212833334767174540, guid: 81d49af152d48b342b078b4a384740ce, type: 3}
       propertyPath: m_LocalPosition.x
       value: -16.837809
@@ -15793,6 +15923,7 @@ Transform:
   - {fileID: 1467879485}
   - {fileID: 2114278407}
   - {fileID: 191743644}
+  - {fileID: 66373102}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &785998588
@@ -37884,6 +38015,34 @@ PrefabInstance:
       propertyPath: easterEggMarbleCount
       value: 200
       objectReference: {fileID: 0}
+    - target: {fileID: 3709840041094489051, guid: fe2fe523ed6bd4746b7c67d6d2fc809a, type: 3}
+      propertyPath: onPuzzleSolved3.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3709840041094489051, guid: fe2fe523ed6bd4746b7c67d6d2fc809a, type: 3}
+      propertyPath: onPuzzleSolved3.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3709840041094489051, guid: fe2fe523ed6bd4746b7c67d6d2fc809a, type: 3}
+      propertyPath: onPuzzleSolved3.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 904464383}
+    - target: {fileID: 3709840041094489051, guid: fe2fe523ed6bd4746b7c67d6d2fc809a, type: 3}
+      propertyPath: onPuzzleSolved3.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3709840041094489051, guid: fe2fe523ed6bd4746b7c67d6d2fc809a, type: 3}
+      propertyPath: onPuzzleSolved3.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: EventIsClose
+      objectReference: {fileID: 0}
+    - target: {fileID: 3709840041094489051, guid: fe2fe523ed6bd4746b7c67d6d2fc809a, type: 3}
+      propertyPath: onPuzzleSolved3.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: HorrorEasterEgg, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3709840041094489051, guid: fe2fe523ed6bd4746b7c67d6d2fc809a, type: 3}
+      propertyPath: onPuzzleSolved3.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4464450448139783687, guid: fe2fe523ed6bd4746b7c67d6d2fc809a, type: 3}
       propertyPath: m_Radius
       value: 0.0008
@@ -37892,6 +38051,10 @@ PrefabInstance:
       propertyPath: m_Radius
       value: 0.0008
       objectReference: {fileID: 0}
+    - target: {fileID: 5947552747888457076, guid: fe2fe523ed6bd4746b7c67d6d2fc809a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 65b9258fb64698f46abbab631a07a472, type: 2}
     - target: {fileID: 7152542110585679085, guid: fe2fe523ed6bd4746b7c67d6d2fc809a, type: 3}
       propertyPath: m_Radius
       value: 0.002
@@ -40418,6 +40581,10 @@ PrefabInstance:
     - target: {fileID: 4578270385427034897, guid: a1514e77042c474479954a484f693291, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8218734803233458680, guid: a1514e77042c474479954a484f693291, type: 3}
+      propertyPath: sprintSpeed
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

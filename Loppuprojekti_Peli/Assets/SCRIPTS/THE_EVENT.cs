@@ -31,6 +31,7 @@ public class HorrorEasterEgg : MonoBehaviour
     private float originalFOV;
     private Color originalFogColor;
     private float originalFogDensity;
+    private static int Close = 0;
 
     void Start()
     {
@@ -41,6 +42,16 @@ public class HorrorEasterEgg : MonoBehaviour
         originalFogColor = RenderSettings.fogColor;
         originalFogDensity = RenderSettings.fogDensity;
     }
+    public void EventIsClose()
+    {
+        Close++;
+
+        if (Close == 3)
+        {
+            TriggerHorrorEvent();
+        }
+    }
+
 
     public void TriggerHorrorEvent()
     {
