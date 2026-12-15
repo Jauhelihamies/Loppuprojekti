@@ -3,33 +3,69 @@ using UnityEngine;
 public class AjaKehaa : MonoBehaviour
 {
     [Header("Liikkuminen")]
-    public float nopeus = 3f;          // Etenemisnopeus
-    public float kaantonopeus = 30f;   // Kääntymisnopeus (määrää ympyrän koon)
+    public float nopeus = 3f;
+    public float kaantonopeus = 30f;
+    [Tooltip("Oscar-mallissa vihreä Y-akseli osoittaa eteenpäin")]
+    public Vector3 eteenpainSuunta = Vector3.up;
+    [Tooltip("Kääntyminen maailman pystyakselin ympäri")]
+    public Vector3 kaantoAkseli = Vector3.up;
 
     [Header("Renkaat")]
-    public Transform[] renkaat;        // Vedä kaikki 4 rengasta tähän listaan
-    public float renkaanSade = 0.3f;   // Renkaan säde metreinä (vaikuttaa pyörimisnopeuteen)
-    public Vector3 pyorimisAkseli = Vector3.up; // Vaihda, jos rengas pyörii väärin päin (esim. Vector3.right tai Vector3.forward)
+    public Transform[] renkaat;
+    public float renkaanSade = 0.3f;
+    public Vector3 pyorimisAkseli = Vector3.up;
 
     void Update()
     {
-        // 1. Liikuta koko laitetta eteenpäin
-        transform.Translate(Vector3.forward * nopeus * Time.deltaTime);
+        // 1. Liikuta eteenpäin objektin oman akselin suuntaan (Oscarilla Vector3.up)
+        transform.Translate(eteenpainSuunta * nopeus * Time.deltaTime, Space.Self);
 
-        // 2. Käännä laitetta tasaisesti, jolloin se ajaa kehää
-        transform.Rotate(Vector3.up * kaantonopeus * Time.deltaTime);
+        // 2. Käännä laitetta maailman pystyakselin (Space.World) ympäri, jotta se pysyy maan pinnalla
+        transform.Rotate(kaantoAkseli * kaantonopeus * Time.deltaTime, Space.World);
 
-        // 3. Laske renkaiden pyörimisnopeus suhteessa etenemisnopeuteen
+        // 3. Laske renkaiden pyöriminen
         float matka = nopeus * Time.deltaTime;
         float kulma = (matka / (2f * Mathf.PI * renkaanSade)) * 360f;
 
-        // Pyöritä jokaista listassa olevaa rengasta
         foreach (Transform rengas in renkaat)
         {
             if (rengas != null)
             {
                 rengas.Rotate(pyorimisAkseli * kulma, Space.Self);
             }
+        }
+    }
+
+    // Piirtää ajoradan kehän Scene-näkymään (Debug/Gizmos)
+    void OnDrawGizmos()
+    {
+        if (Mathf.Approximately(kaantonopeus, 0f)) return;
+
+        // Lasketaan ympyrän säde kaavalla: R = nopeus / kulmanopeus (radiaaneina)
+        float radiaanitSekunnissa = kaantonopeus * Mathf.Deg2Rad;
+        float ympyranSade = Mathf.Abs(nopeus / radiaanitSekunnissa);
+
+        // Muutetaan paikallinen eteenpäin-suunta maailman koordinaateiksi
+        Vector3 maailmanEteen = transform.TransformDirection(eteenpainSuunta).normalized;
+        // Lasketaan suunta ympyrän keskipisteeseen
+        Vector3 sivuSuunta = Vector3.Cross(Vector3.up, maailmanEteen).normalized;
+        if (kaantonopeus < 0) sivuSuunta = -sivuSuunta;
+
+        Vector3 keskipiste = transform.position + sivuSuunta * ympyranSade;
+
+        // Piirretään keltainen kehä viivoista
+        Gizmos.color = Color.yellow;
+        int pisteet = 60;
+        Vector3 edellinenPiste = keskipiste + (-sivuSuunta * ympyranSade);
+
+        for (int i = 1; i <= pisteet; i++)
+        {
+            float kulma = (i / (float)pisteet) * 360f * Mathf.Deg2Rad;
+            Vector3 suuntaKeskipisteesta = (-sivuSuunta * Mathf.Cos(kulma)) + (maailmanEteen * Mathf.Sin(kulma));
+            Vector3 seuraavaPiste = keskipiste + suuntaKeskipisteesta * ympyranSade;
+
+            Gizmos.DrawLine(edellinenPiste, seuraavaPiste);
+            edellinenPiste = seuraavaPiste;
         }
     }
 }

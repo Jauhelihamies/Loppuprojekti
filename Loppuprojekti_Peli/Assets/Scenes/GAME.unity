@@ -15529,6 +15529,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AjaKehaa
   nopeus: 3
   kaantonopeus: 30
+  eteenpainSuunta: {x: 0, y: 1, z: 0}
+  kaantoAkseli: {x: 0, y: 1, z: 0}
   renkaat: []
   renkaanSade: 0.3
   pyorimisAkseli: {x: 0, y: 1, z: 0}
@@ -30375,7 +30377,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1794091445
 MonoBehaviour:
   m_ObjectHideFlags: 0
